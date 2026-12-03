@@ -47,7 +47,7 @@ href = "mailto:gaurav.jadwani@hotmail.com"
 
 [[extra.socials]]
 label = "RSS"
-href = "/rss.xml"
+href = "rss.xml"
 
 [[extra.highlights]]
 value = "10M+"

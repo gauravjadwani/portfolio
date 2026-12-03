@@ -11,7 +11,7 @@
   {%- endfor %}
   <ul class="intro-links">
     {%- for s in x.socials %}
-    <li><a href="{{ s.href }}">{{ s.label }}</a></li>
+    <li><a href="{% if ":" in s.href %}{{ s.href }}{% else %}{{ get_url(path=s.href, trailing_slash=false) }}{% endif %}">{{ s.label }}</a></li>
     {%- endfor %}
   </ul>
 </section>

@@ -19,13 +19,13 @@ zola build       # outputs to public/
 - **Styles:** `static/css/main.css`
 - **Domain:** set `base_url` in `config.toml`
 
-## Deploy (Cloudflare Pages)
+## Deploy (GitHub Pages)
 
-Connect this GitHub repo and use:
+`.github/workflows/deploy.yml` builds with Zola and publishes on every push to `main`.
 
-- Framework preset: Zola (or None)
-- Build command: `zola build`
-- Output directory: `public`
-- Environment variable: `ZOLA_VERSION` = `0.23.6`
+1. Push this repo to GitHub.
+2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Push (or run the workflow manually from the Actions tab).
 
-Every push to `main` redeploys automatically.
+The workflow sets `base_url` from the Pages URL automatically, so it works for
+`username.github.io` repos, project repos (`username.github.io/repo/`) and custom domains.
