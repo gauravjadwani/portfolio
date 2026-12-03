@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, socials, experience, highlights, skills } from '../data/site';
+import { getPosts, formatDate } from '../lib/posts';
+
+const posts = (await getPosts()).slice(0, 5);
+const recentRoles = experience.slice(0, 3);
+---
+
+<Base>
+  <section class="intro">
+    <h1>Hello, I'm {profile.firstName}.</h1>
+    <p class="role mono">{profile.title} · {profile.location}</p>
+    {profile.bio.map((p) => <p>{p}</p>)}
+    <p class="socials">
+      {socials.map((s) => <a href={s.href}>{s.label}</a>)}
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="stats">
+      {highlights.map((h) => (
+        <div class="stat">
+          <span class="value">{h.value}</span>
+          <span class="label">{h.label}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="section">
+      <div class="section-head">
+        <h2>Writing</h2>
+        <a href="/blog/">All posts →</a>
+      </div>
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li>
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Experience</h2>
+      <a href="/experience/">Full history →</a>
+    </div>
+    <div class="cards">
+      {recentRoles.map((r) => (
+        <article class="card">
+          <div class="card-top">
+            <h3>{r.company}</h3>
+            <span class="mono muted">{r.period}</span>
+          </div>
+          <p class="card-role">{r.role}</p>
+          <p class="muted">{r.summary}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Toolbox</h2></div>
+    <div class="tags">
+      {skills.map((s) => <span class="tag">{s}</span>)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro p { margin: 0 0 1rem; }
+  .role { color: var(--muted); margin-top: -0.5rem !important; }
+  .socials { display: flex; gap: 1.1rem; flex-wrap: wrap; margin-top: 1.5rem !important; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+  .stat {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.15rem;
+  }
+  .stat .value { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+  .stat .label { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+  @media (max-width: 600px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  .cards { display: grid; gap: 0.75rem; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.15rem; }
+  .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .card h3 { margin: 0; font-size: 1.02rem; }
+  .card-role { margin: 0.15rem 0 0.4rem; font-size: 0.92rem; font-weight: 500; }
+  .card p.muted { margin: 0; font-size: 0.93rem; }
+</style>

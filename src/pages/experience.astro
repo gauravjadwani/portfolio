@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { experience, skills, profile } from '../data/site';
+---
+
+<Base title="Experience" description={`Work history of ${profile.name}.`}>
+  <h1>Experience</h1>
+  <p class="muted">10+ years across logistics, security and SaaS. B.Tech in Computer Engineering (2012–2016).</p>
+
+  <ol class="timeline">
+    {experience.map((r) => (
+      <li>
+        <div class="head">
+          <h2>{r.company}</h2>
+          <span class="mono muted">{r.period}</span>
+        </div>
+        <p class="sub">{r.role} · <span class="muted">{r.location}</span></p>
+        <p>{r.summary}</p>
+        <ul>
+          {r.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+      </li>
+    ))}
+  </ol>
+
+  <section class="section">
+    <div class="section-head"><h2>Skills</h2></div>
+    <div class="tags">{skills.map((s) => <span class="tag">{s}</span>)}</div>
+  </section>
+</Base>
+
+<style>
+  .timeline { list-style: none; padding: 0; margin: 2.5rem 0 0; }
+  .timeline > li { position: relative; padding: 0 0 2.25rem 1.5rem; border-left: 1px solid var(--border); }
+  .timeline > li:last-child { padding-bottom: 0; }
+  .timeline > li::before {
+    content: ''; position: absolute; left: -5px; top: 0.45rem;
+    width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+  }
+  .head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; }
+  .sub { margin: 0.15rem 0 0.6rem; font-weight: 500; font-size: 0.95rem; }
+  .timeline p { margin: 0 0 0.5rem; }
+  .timeline ul { margin: 0; padding-left: 1.1rem; }
+  .timeline ul li { margin: 0.3rem 0; font-size: 0.95rem; }
+</style>
