@@ -16,14 +16,14 @@ const { posts } = Astro.props;
 ---
 
 <Base title={`#${tag}`} description={`Posts tagged ${tag}.`}>
-  <h1>#{tag}</h1>
+  <h1 class="page-title">#{tag}</h1>
   <ul class="post-list">
     {posts.map((post) => (
       <li>
-        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
         <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
       </li>
     ))}
   </ul>
-  <p style="margin-top:2rem"><a href="/tags/">← All tags</a></p>
+  <a class="back" href="/tags/">← All tags</a>
 </Base>

@@ -4,7 +4,7 @@ import { experience, skills, profile } from '../data/site';
 ---
 
 <Base title="Experience" description={`Work history of ${profile.name}.`}>
-  <h1>Experience</h1>
+  <h1 class="page-title">Experience</h1>
   <p class="muted">10+ years across logistics, security and SaaS. B.Tech in Computer Engineering (2012–2016).</p>
 
   <ol class="timeline">
@@ -12,7 +12,7 @@ import { experience, skills, profile } from '../data/site';
       <li>
         <div class="head">
           <h2>{r.company}</h2>
-          <span class="mono muted">{r.period}</span>
+          <span class="label muted">{r.period}</span>
         </div>
         <p class="sub">{r.role} · <span class="muted">{r.location}</span></p>
         <p>{r.summary}</p>
@@ -23,23 +23,28 @@ import { experience, skills, profile } from '../data/site';
     ))}
   </ol>
 
-  <section class="section">
-    <div class="section-head"><h2>Skills</h2></div>
-    <div class="tags">{skills.map((s) => <span class="tag">{s}</span>)}</div>
+  <section class="home-block">
+    <div class="block-head"><h2>Skills</h2></div>
+    <div class="tags" style="padding-top:0.75rem">{skills.map((s) => <span class="tag">{s}</span>)}</div>
   </section>
 </Base>
 
 <style>
   .timeline { list-style: none; padding: 0; margin: 2.5rem 0 0; }
-  .timeline > li { position: relative; padding: 0 0 2.25rem 1.5rem; border-left: 1px solid var(--border); }
-  .timeline > li:last-child { padding-bottom: 0; }
+  .timeline > li { position: relative; padding: 0 0 2.5rem 1.75rem; border-left: 4px solid var(--ink); }
+  .timeline > li:last-child { padding-bottom: 0.5rem; }
   .timeline > li::before {
-    content: ''; position: absolute; left: -5px; top: 0.45rem;
-    width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+    content: ''; position: absolute; left: -12px; top: 0.2rem;
+    width: 20px; height: 20px; background: var(--gold); border: 3px solid var(--ink);
   }
+  .timeline > li:nth-child(4n + 2)::before { background: var(--red); }
+  .timeline > li:nth-child(4n + 3)::before { background: var(--blue); }
+  .timeline > li:nth-child(4n + 4)::before { background: var(--green); }
   .head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; }
-  .sub { margin: 0.15rem 0 0.6rem; font-weight: 500; font-size: 0.95rem; }
-  .timeline p { margin: 0 0 0.5rem; }
-  .timeline ul { margin: 0; padding-left: 1.1rem; }
-  .timeline ul li { margin: 0.3rem 0; font-size: 0.95rem; }
+  .head h2 { font-size: 2rem; }
+  .sub { margin: 0.5rem 0 0.6rem; font-weight: 700; }
+  .timeline p { margin: 0 0 0.6rem; }
+  .timeline ul { padding-left: 1.1rem; list-style: square; }
+  .timeline ul li { margin: 0.35rem 0; font-size: 0.97rem; }
+  .timeline ul li::marker { color: var(--red); }
 </style>

@@ -6,15 +6,15 @@ const posts = await getPosts();
 ---
 
 <Base title="Blog" description="Writing on distributed systems, engineering and AI.">
-  <h1>Blog</h1>
+  <h1 class="page-title">Blog</h1>
   {posts.length === 0 ? (
     <p class="muted">No posts yet.</p>
   ) : (
     <ul class="post-list">
       {posts.map((post) => (
         <li>
-          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
           <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
         </li>
       ))}
     </ul>

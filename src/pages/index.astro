@@ -10,86 +10,90 @@ const recentRoles = experience.slice(0, 3);
 <Base>
   <section class="intro">
     <h1>Hello, I'm {profile.firstName}.</h1>
-    <p class="role mono">{profile.title} · {profile.location}</p>
-    {profile.bio.map((p) => <p>{p}</p>)}
-    <p class="socials">
-      {socials.map((s) => <a href={s.href}>{s.label}</a>)}
-    </p>
+    <p class="lede">{profile.bio[0]}</p>
+    {profile.bio.slice(1).map((p) => <p>{p}</p>)}
+    <ul class="intro-links">
+      {socials.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+    </ul>
   </section>
 
-  <section class="section">
-    <div class="stats">
-      {highlights.map((h) => (
-        <div class="stat">
-          <span class="value">{h.value}</span>
-          <span class="label">{h.label}</span>
-        </div>
-      ))}
-    </div>
+  <section class="stats">
+    {highlights.map((h) => (
+      <div class="stat">
+        <span class="value">{h.value}</span>
+        <span class="label">{h.label}</span>
+      </div>
+    ))}
   </section>
 
   {posts.length > 0 && (
-    <section class="section">
-      <div class="section-head">
+    <section class="home-block">
+      <div class="block-head">
         <h2>Writing</h2>
-        <a href="/blog/">All posts →</a>
+        <a href="/blog/">All posts <span aria-hidden="true">→</span></a>
       </div>
       <ul class="post-list">
         {posts.map((post) => (
           <li>
-            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
             <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
           </li>
         ))}
       </ul>
     </section>
   )}
 
-  <section class="section">
-    <div class="section-head">
+  <section class="home-block">
+    <div class="block-head">
       <h2>Experience</h2>
-      <a href="/experience/">Full history →</a>
+      <a href="/experience/">Full history <span aria-hidden="true">→</span></a>
     </div>
-    <div class="cards">
+    <ul class="post-list">
       {recentRoles.map((r) => (
-        <article class="card">
-          <div class="card-top">
-            <h3>{r.company}</h3>
-            <span class="mono muted">{r.period}</span>
-          </div>
-          <p class="card-role">{r.role}</p>
-          <p class="muted">{r.summary}</p>
-        </article>
+        <li>
+          <a href="/experience/">{r.company}</a>
+          <span class="label">{r.period}</span>
+          <p><strong>{r.role}.</strong> {r.summary}</p>
+        </li>
       ))}
-    </div>
+    </ul>
   </section>
 
-  <section class="section">
-    <div class="section-head"><h2>Toolbox</h2></div>
-    <div class="tags">
+  <section class="home-block">
+    <div class="block-head"><h2>Toolbox</h2></div>
+    <div class="tags" style="padding-top:0.75rem">
       {skills.map((s) => <span class="tag">{s}</span>)}
     </div>
   </section>
 </Base>
 
 <style>
-  .intro p { margin: 0 0 1rem; }
-  .role { color: var(--muted); margin-top: -0.5rem !important; }
-  .socials { display: flex; gap: 1.1rem; flex-wrap: wrap; margin-top: 1.5rem !important; }
-
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
-  .stat {
-    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-    padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.15rem;
+  .intro h1 {
+    font-size: clamp(3rem, 11vw, 4.75rem);
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    text-shadow: 4px 4px 0 var(--gold);
   }
-  .stat .value { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
-  .stat .label { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
-  @media (max-width: 600px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .lede { font-size: 1.25rem; line-height: 1.5; font-weight: 500; }
+  .intro-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
+  .intro-links a {
+    display: inline-block; padding: 0.35rem 0.75rem;
+    border: 2px solid var(--ink); background: var(--paper);
+    box-shadow: 3px 3px 0 var(--ink); transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .intro-links li:nth-child(4n + 1) a:hover { background: var(--red); color: var(--cream); }
+  .intro-links li:nth-child(4n + 2) a:hover { background: var(--gold); color: var(--dark); }
+  .intro-links li:nth-child(4n + 3) a:hover { background: var(--blue); color: var(--cream); }
+  .intro-links li:nth-child(4n + 4) a:hover { background: var(--green); color: var(--cream); }
+  .intro-links a:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
 
-  .cards { display: grid; gap: 0.75rem; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.15rem; }
-  .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-  .card h3 { margin: 0; font-size: 1.02rem; }
-  .card-role { margin: 0.15rem 0 0.4rem; font-size: 0.92rem; font-weight: 500; }
-  .card p.muted { margin: 0; font-size: 0.93rem; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-top: 3rem; }
+  .stat { padding: 0.9rem 0.9rem 0.8rem; border: 3px solid var(--ink); display: flex; flex-direction: column; gap: 0.3rem; color: var(--dark); }
+  .stat:nth-child(1) { background: var(--red); color: var(--cream); }
+  .stat:nth-child(2) { background: var(--gold); }
+  .stat:nth-child(3) { background: var(--blue); color: var(--cream); }
+  .stat:nth-child(4) { background: var(--green); color: var(--cream); }
+  .stat .value { font-family: var(--display); font-size: 2rem; line-height: 1; }
+  .stat .label { font-size: 0.68rem; line-height: 1.35; }
+  @media (max-width: 600px) { .stats { grid-template-columns: repeat(2, 1fr); } }
 </style>

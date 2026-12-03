@@ -9,12 +9,12 @@ const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeComp
 ---
 
 <Base title="Tags" description="Browse posts by tag.">
-  <h1>Tags</h1>
+  <h1 class="page-title">Tags</h1>
   {tags.length === 0 ? (
     <p class="muted">No tags yet.</p>
   ) : (
     <div class="tags">
-      {tags.map(([t, n]) => <a class="tag" href={`/tags/${t}/`}>#{t} <span class="muted">{n}</span></a>)}
+      {tags.map(([t, n]) => <a class="tag" href={`/tags/${t}/`}>#{t} · {n}</a>)}
     </div>
   )}
 </Base>
