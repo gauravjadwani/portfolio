@@ -1,5 +1,6 @@
-# TODO: replace with your real domain once you have one (used for RSS, sitemap and links).
-base_url = "https://gauravjadwani.dev"
+# Site URL. The GitHub Pages workflow overrides this automatically at build time
+# (and picks up a custom domain if you add one), so this mainly matters for local builds.
+base_url = "https://gauravjadwani.github.io/portfolio"
 title = "Gaurav Jadwani"
 description = "Senior Full Stack Engineer with 10+ years building high-scale distributed systems, AI-first engineering, and scalable products."
 default_language = "en"
