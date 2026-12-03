@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Tags · {{ config.title }}{% endblock title %}
+{% block description %}Browse posts by tag.{% endblock description %}
+
+{% block content %}
+<h1 class="page-title">Tags</h1>
+{% if terms | length == 0 %}
+<p class="muted">No tags yet.</p>
+{% else %}
+<div class="tags">
+  {%- for term in terms | sort(attribute="name") %}
+  <a class="tag" href="{{ term.permalink | safe }}">#{{ term.name }} · {{ term.pages | length }}</a>
+  {%- endfor %}
+</div>
+{% endif %}
+{% endblock content %}

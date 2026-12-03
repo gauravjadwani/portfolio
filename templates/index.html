@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set x = config.extra -%}
+{%- set blog = get_section(path="blog/_index.md") -%}
+
+<section class="intro">
+  <h1>Hello, I'm {{ x.first_name }}.</h1>
+  {%- for para in x.bio %}
+  <p{% if loop.first %} class="lede"{% endif %}>{{ para }}</p>
+  {%- endfor %}
+  <ul class="intro-links">
+    {%- for s in x.socials %}
+    <li><a href="{{ s.href }}">{{ s.label }}</a></li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="stats">
+  {%- for h in x.highlights %}
+  <div class="stat">
+    <span class="value">{{ h.value }}</span>
+    <span class="label">{{ h.label }}</span>
+  </div>
+  {%- endfor %}
+</section>
+
+{% if blog.pages | length > 0 %}
+<section class="home-block">
+  <div class="block-head">
+    <h2>Writing</h2>
+    <a href="{{ blog.permalink | safe }}">All posts <span aria-hidden="true">→</span></a>
+  </div>
+  <ul class="post-list">
+  {%- for p in blog.pages[:5] %}
+  <li>
+    <a href="{{ p.permalink | safe }}">{{ p.title }}</a>
+    <time datetime="{{ p.date }}">{{ p.date | date(format="%b %Y") }}</time>
+  </li>
+  {%- endfor %}
+</ul>
+</section>
+{% endif %}
+
+<section class="home-block">
+  <div class="block-head">
+    <h2>Experience</h2>
+    <a href="{{ get_url(path='experience') }}/">Full history <span aria-hidden="true">→</span></a>
+  </div>
+  <ul class="post-list">
+    {%- for r in x.experience[:3] %}
+    <li>
+      <a href="{{ get_url(path='experience') }}/">{{ r.company }}</a>
+      <span class="label">{{ r.period }}</span>
+      <p><strong>{{ r.role }}.</strong> {{ r.summary }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="home-block">
+  <div class="block-head"><h2>Toolbox</h2></div>
+  <div class="tags pad-top">
+    {%- for s in x.skills %}<span class="tag">{{ s }}</span>{% endfor %}
+  </div>
+</section>
+{% endblock content %}

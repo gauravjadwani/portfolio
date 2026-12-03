@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+
+{% block content %}
+{%- set x = config.extra -%}
+<h1 class="page-title">{{ page.title }}</h1>
+<p class="muted">10+ years across logistics, security and SaaS. {{ x.education }}.</p>
+
+<ol class="timeline">
+  {%- for r in x.experience %}
+  <li>
+    <div class="head">
+      <h2>{{ r.company }}</h2>
+      <span class="label muted">{{ r.period }}</span>
+    </div>
+    <p class="sub">{{ r.role }} · <span class="muted">{{ r.location }}</span></p>
+    <p>{{ r.summary }}</p>
+    <ul>
+      {%- for h in r.highlights %}
+      <li>{{ h }}</li>
+      {%- endfor %}
+    </ul>
+  </li>
+  {%- endfor %}
+</ol>
+
+<section class="home-block">
+  <div class="block-head"><h2>Skills</h2></div>
+  <div class="tags pad-top">
+    {%- for s in x.skills %}<span class="tag">{{ s }}</span>{% endfor %}
+  </div>
+</section>
+{% endblock content %}

@@ -1,27 +1,31 @@
 # gaurav-website
 
-Personal site built with [Astro](https://astro.build). Static output, no server needed.
+Personal site built with [Zola](https://www.getzola.org) (0.23+). Static output, no server needed.
+
+> An earlier Astro version of the same site is parked in [`astro/`](astro/). It is not used for deployment.
 
 ## Develop
 
 ```bash
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # outputs to dist/
+brew install zola
+zola serve       # http://127.0.0.1:1111 with live reload
+zola build       # outputs to public/
 ```
 
 ## Editing content
 
-- **Bio, experience, skills, links:** `src/data/site.ts`
-- **Blog posts:** add a Markdown file to `src/content/blog/` (frontmatter: title, description, date, tags; `draft: true` hides it)
-- **Domain:** set `site` in `astro.config.mjs` (used for RSS + sitemap)
+- **Bio, experience, skills, links:** `[extra]` section of `config.toml`
+- **Blog posts:** add a Markdown file to `content/blog/` (TOML frontmatter between `+++`: title, description, date, `[taxonomies] tags`; `draft = true` hides it)
+- **Styles:** `static/css/main.css`
+- **Domain:** set `base_url` in `config.toml`
 
-## Deploy (Cloudflare Pages / Vercel / Netlify)
+## Deploy (Cloudflare Pages)
 
 Connect this GitHub repo and use:
 
-- Build command: `npm run build`
-- Output directory: `dist`
-- Node version: 20+
+- Framework preset: Zola (or None)
+- Build command: `zola build`
+- Output directory: `public`
+- Environment variable: `ZOLA_VERSION` = `0.23.6`
 
 Every push to `main` redeploys automatically.
